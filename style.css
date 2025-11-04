@@ -1,0 +1,221 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 4px; }
+
+/* Temas */
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #fff;
+    --accent-color: #9d4edd;
+    --hover-bg: rgba(157, 78, 221, 0.15);
+    --card-bg: rgba(20, 20, 30, 0.6);
+}
+
+.light-theme {
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --accent-color: #6a0dad;
+    --hover-bg: rgba(106, 13, 173, 0.1);
+    --card-bg: rgba(255, 255, 255, 0.9);
+}
+
+.custom-theme {
+    --bg-color: #001122;
+    --text-color: #fff;
+    --accent-color: #00b4d8;
+    --hover-bg: rgba(0, 180, 216, 0.2);
+    --card-bg: rgba(0, 30, 60, 0.7);
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.study-itinerary-container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+h1 {
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.study-card {
+    background: var(--card-bg);
+    border: none !important;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.study-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-color);
+    border: none;
+    padding: 14px 18px;
+    font-weight: 600;
+    position: relative;
+}
+
+.nav-tabs .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--accent-color);
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+.nav-tabs .nav-link.active::after,
+.nav-tabs .nav-link:hover::after {
+    width: 70%;
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-link:hover {
+    background: var(--hover-bg);
+    color: var(--accent-color);
+}
+
+.task-list {
+    min-height: 300px;
+    background: transparent;
+}
+
+.task-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: grab;
+}
+
+.task-item:active { cursor: grabbing; }
+
+.task-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+/* Indicador de tareas prioritarias */
+.task-item.priority {
+    border-left: 4px solid #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+}
+
+/* Mejoras en la animación de arrastre */
+.task-item.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.form-control {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-color);
+}
+
+.form-control:focus {
+    background: rgba(255,255,255,0.2);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.2rem rgba(157, 78, 221, 0.25);
+}
+
+/* Mejoras en la barra de progreso */
+.progress {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--accent-color);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.dropdown-menu {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.dropdown-item:hover {
+    background: var(--hover-bg);
+    color: var(--accent-color);
+}
+
+/* Mejor contraste para el tema claro */
+.light-theme .task-item {
+    background: rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.light-theme .task-item:hover {
+    background: rgba(0,0,0,0.07);
+}
+
+.light-theme .form-control {
+    background: rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.2);
+    color: #212529;
+}
+
+.light-theme .form-control:focus {
+    background: rgba(0,0,0,0.1);
+    border-color: var(--accent-color);
+}
+
+/* Mejoras responsive */
+@media (max-width: 768px) {
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .task-actions {
+        align-self: flex-end;
+        display: flex;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .study-itinerary-container { padding-top: 100px; }
+    h1 { font-size: 2rem; }
+}
+
+/* Efectos de transición mejorados */
+.study-card, .task-item, .nav-link {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
